@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The original definition permits an empty edge family, and at n = 1 simplicity forces precisely that family. The positive vertex count excludes n = 0.",
+      "clause": "vertex-and-edge-domain",
+      "conclusion": "For each admissible edge family, the resulting proposition compares coefficientwise nonnegativity with even cardinality of every edge.",
+      "definitions": "The bijection sending each element of Fin n to its successor label identifies the Lean vertices with the set [n]. A finite set of finite sets represents the paper’s edge family.",
+      "dependencies": "The nested Finset representation gives finite, duplicate-free edge data on Fin n. All subsets and all edge families on this finite vertex set are represented.",
+      "hypotheses": "The strict Lean inequality 0 < n is equivalent to the manuscript’s lower bound of one, and SourceSimple supplies the source definition of simplicity.",
+      "nonvacuity": "The empty edge family gives a simple hypergraph for each positive n. A two-element edge supplies a simple example with a nonempty edge set.",
+      "quantifiers": "The proposition ranges over every positive natural number and over every edge set on the vertices of that size.",
+      "scope_and_credit": "The vertex and edge conventions come from §3.1 on page 7, and the universal quantification comes from the authors’ conjecture in §8.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal edges satisfy the inclusion implication. Empty and singleton edges fail the cardinality test. The empty edge family satisfies both universal conditions.",
+      "clause": "simple-edge-families",
+      "conclusion": "Both implications of the conjectured equivalence have the same simplicity hypothesis, as in the explicit statement for simple hypergraphs in §8.1.",
+      "definitions": "Finset.card is the number of vertices of an edge. Finset inclusion is inclusive, so the implication rules out strict inclusion of distinct edges.",
+      "dependencies": "The proof obligation uses finite-set membership, subset inclusion, equality, and cardinality, with no auxiliary graph structure needed for these predicates.",
+      "hypotheses": "The two conditions occur as a conjunction inside SourceSimple E, the hypothesis for each edge family in the target.",
+      "nonvacuity": "A family consisting of a single pair of distinct vertices satisfies both conditions. Multiple edges of the same size can also satisfy them.",
+      "quantifiers": "The cardinality condition applies to all members of E. The inclusion implication applies to all ordered pairs of members of E.",
+      "scope_and_credit": "This is exactly Definition 2(1) on page 7, which supplies the common hypothesis used by the authors in Proposition 6 and §8.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset and every singleton pass the filter under simplicity, while an empty edge family makes every subset pass.",
+      "clause": "independent-subsets",
+      "conclusion": "The summation index contains exactly the independent subsets. Containing even one full edge excludes a subset from the sum.",
+      "definitions": "The predicate ¬e ⊆ S means that inclusion of the edge in S fails, as in Definition 2(5), and this determines the independent subsets.",
+      "dependencies": "Finset.univ.powerset enumerates the vertex subsets once each. Finset.decidableDforallFinset supplies finite decidability for the filter.",
+      "hypotheses": "The filter itself is defined on any edge family, and the conjecture uses it on the families that satisfy the two simplicity conditions.",
+      "nonvacuity": "Every admissible edge family yields at least the empty independent subset, and a single two-element edge excludes a subset containing that edge.",
+      "quantifiers": "The powerset ranges over all vertex subsets. For each subset the filter asks, for every edge e in E, whether e is forbidden from being contained in it.",
+      "scope_and_credit": "Definition 2(5) on page 7 describes independent subsets, which Definition 3 uses in the ordinary independence polynomial of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product is one and the empty exponent vector is zero. On a singleton the substitution changes the coefficient from one to minus one.",
+      "clause": "independence-polynomial-and-sign",
+      "conclusion": "The displayed unsigned polynomial followed by the stated substitution gives exactly the signed finite sum in rational formal power series.",
+      "definitions": "The indicator exponent is one on S and zero outside S. Evaluating its monomial at negative variables multiplies it by (-1) raised to the cardinality of S.",
+      "dependencies": "Finsupp.onFinset records the support of a squarefree monomial. MvPowerSeries.monomial places it in the formal series ring with the required rational coefficient.",
+      "hypotheses": "The filter uses the given edge family, and its simplicity ensures the empty subset occurs and contributes the constant monomial.",
+      "nonvacuity": "The signed series has constant term one for every admissible edge family, and each singleton contributes its degree-one monomial because n is positive.",
+      "quantifiers": "The finite sum ranges over all independent vertex subsets S. Each vertex of S contributes exactly one factor of its variable.",
+      "scope_and_credit": "The unsigned polynomial is Definition 3 on page 7. Section 8 on page 23 describes the coordinatewise substitution by negative variables.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the zero multiindex the inverse coefficient is one. The construction applies to the empty edge family and to the one-vertex case.",
+      "clause": "formal-inverse",
+      "conclusion": "The inverse appearing inside coeff is the multiplicative formal inverse of the signed series, since its constant coefficient is a unit in ℚ.",
+      "definitions": "The Lean coefficient expression uses the inverse in MvPowerSeries (Fin n) ℚ, which is the rational multivariate formal power series ring after relabeling.",
+      "dependencies": "The imported Mathlib multivariate power-series inverse is applied over the rationals. The finite signed sum supplies the unit constant term.",
+      "hypotheses": "Simplicity implies that the empty subset is independent. Its term gives the constant coefficient one because each nonempty subset has a nonzero indicator exponent.",
+      "nonvacuity": "The unit condition is satisfied uniformly on the source domain, so the inverse represents the specified series operation on all admissible inputs.",
+      "quantifiers": "The substitution is applied to every coordinate, and the resulting series is inverted for each simple hypergraph in the outer quantifiers.",
+      "scope_and_credit": "Pages 1–2 specify the rational formal ring and coefficient convention, and §8 on page 23 uses the multiplicative inverse of the signed polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes zero exponents and arbitrary positive exponents. The squarefree indicator used in the polynomial construction describes its input monomials, while the inverse ranges over all exponents.",
+      "clause": "all-nonnegative-multiindices",
+      "conclusion": "The universal coefficient inequality is the full left-hand side of the equivalence. A single coefficient below zero falsifies this universal statement.",
+      "definitions": "On the finite type Fin n each function to the natural numbers has finite support. Thus Fin n →₀ ℕ represents all of the source multiindices, and coeff extracts the stated monomial coefficient.",
+      "dependencies": "Finsupp supplies the multivariate index type, and MvPowerSeries.coeff is evaluated on the inverse with the order on ℚ.",
+      "hypotheses": "The coefficients are rational and compared with zero in the rational order. The vertex and simplicity hypotheses restrict the edge family, leaving the full multiindex space available.",
+      "nonvacuity": "The zero vector and the vector with a one at every coordinate are legitimate indices. The latter is the index used by the pinned counterexample.",
+      "quantifiers": "The quantifier over m covers every vector of nonnegative exponents in the n variables, including indices with repeated exponents and the zero vector.",
+      "scope_and_credit": "Page 2 defines the coefficientwise order for all nonnegative multiindices. Section 8.1 uses precisely that order in its conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty edge set the right-hand side is vacuously true while the left still concerns every exponent vector. Corollary 3 handles the simple graph case.",
+      "clause": "full-equivalence",
+      "conclusion": "The authors prove the left-to-right implication. The fixed TrureTuring result negates the biconditional universally asserted in the target by refuting the right-to-left implication at its witness.",
+      "definitions": "The Lean biconditional has coefficientwise nonnegativity on the left and Even of each natural-number edge cardinality on the right.",
+      "dependencies": "The target depends on the local simplicity and signed-polynomial definitions. The separate proposed Solution.lean calls the pinned result for the negation of this same proposition.",
+      "hypotheses": "Both directions are asserted for the same positive vertex count and simple edge family. The parity predicate is one side of the equivalence.",
+      "nonvacuity": "The pinned witness has eight vertices and six even edges of cardinality four. Its coefficient of the product of the eight variables is minus fourteen.",
+      "quantifiers": "The left side quantifies universally over coefficient indices, and the right side quantifies universally over the edges of each admissible hypergraph.",
+      "scope_and_credit": "Chaithra P, Shushma Rani and R. Venkatesh stated Conjecture 1 on page 5 and its full equivalence in §8.1 on page 23. Proposition 6 is theirs, and the fixed disproof is TrureTuring’s.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f8807e68dccf05a348fd27c64baffa56aa8f2fa6a6196136d7b44eb1ecb0c6a2",
+  "repository": "lean4human/L4H-20261210-031512-19CF-EvenHypergraphInversePositivity",
+  "reviewer_operation": "site-review-pQ1Twii_jaFd-YqQvTUPeMAjsVN1hGjfUZWO7pFckHc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions cover every mathematical part of Conjecture 1 and §8.1 of arXiv:2507.20847v1. The seven clauses account for the full positive vertex and edge domain, both simplicity conditions, independent subsets, the signed squarefree sum, rational formal inversion, all nonnegative multiindices, and both directions. The all-positive-integer-powers formulation is equivalent to its q = 1 instance by closure of coefficientwise nonnegative series under multiplication. Proposition 6 and Corollary 3 supply the source results relevant to the full conjecture, and the separate fixed TrureTuring result supplies the disproof.",
+  "source_digest": "b77a49adceacb44e7c6564dc943aece4d035adbdd72846345e53b163a5737ce0",
+  "target_id": "proposition"
+}
