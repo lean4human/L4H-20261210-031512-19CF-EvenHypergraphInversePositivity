@@ -24,6 +24,30 @@
           "value": "该猜想提出用超边基数的奇偶性刻画逆级数的逐系数非负性。命题 6 证明了必要方向，推论 3 证明了所有边均为二元边时的非负性。"
         }
       },
+      "review": {
+        "boundary_cases": "For n = 1 the edge family must be empty. For every admissible n the empty family is allowed, the empty subset contributes one, and the zero coefficient index is included.",
+        "correspondence": {
+          "conclusion": "The Lean biconditional equates nonnegativity of every inverse coefficient with even cardinality of every edge. Proposition 6 proves nonnegativity implies even cardinality, and the pinned counterexample refutes its converse.",
+          "correspondence": "Relabel [n] by Fin n. Then edge families and vertex subsets become finite sets, indicator exponents give the products indexed by independent sets, and their signs implement the coordinatewise substitution. The Lean coefficient index ranges over all nonnegative exponents.",
+          "definitions": "Section 3.1 and Definitions 2 and 3 on page 7 describe the vertex and edge sets, simplicity, independence and the multivariate independence polynomial. Pages 1–2 specify the rational formal power series and the coefficientwise order.",
+          "hypotheses": "The outer quantifiers require a positive vertex count and a simple hypergraph. Simplicity imposes edge cardinality at least two and rules out strict inclusion between distinct edges. The edge family may be empty.",
+          "reviewer": "site-review-pQ1Twii_jaFd-YqQvTUPeMAjsVN1hGjfUZWO7pFckHc",
+          "scope": "Section 8 reduces the statement about all positive integer inverse powers to the inverse itself, since powers of a coefficientwise nonnegative series have that property. The target covers the full unmarked simple hypergraph equivalence.",
+          "source_statement": "Conjecture 1 on page 5 and §8.1 on page 23 of arXiv:2507.20847v1 state the same characterization of even simple hypergraphs by coefficientwise nonnegativity of the inverse of the signed independence polynomial."
+        },
+        "dependencies": "The target defines the signed independence series and simplicity directly using Mathlib finite sets, finitely supported indices and multivariate formal series. TrureTuring supplies the separate proof of the negation.",
+        "domains": "The positive natural n indexes Fin n, subsets and edge families are finsets, coefficients are rational, and exponent vectors are finitely supported natural-valued functions on Fin n.",
+        "evidence": {
+          "audit_sha256": "61828064ec13bafcc9a0fcd7e069d0b32396ca79a1764fa4066ba4c4eb4263bb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f8807e68dccf05a348fd27c64baffa56aa8f2fa6a6196136d7b44eb1ecb0c6a2"
+        },
+        "nonvacuity": "Empty edge families and graphs with a two-element edge satisfy the hypotheses. The registered counterexample has six four-element edges, so evenness and simplicity can both hold while a coefficient is negative.",
+        "preparer": "site-publication-a2f20384dd081216ea22102153297796eb77547b",
+        "reviewer": "site-review-pQ1Twii_jaFd-YqQvTUPeMAjsVN1hGjfUZWO7pFckHc",
+        "source_sha256": "b77a49adceacb44e7c6564dc943aece4d035adbdd72846345e53b163a5737ce0",
+        "target_digest": "2b959133b76a2a2d283cba4218f4b42d3fc6600f62a70e84dac0893396775356"
+      },
       "source": {
         "authors": [
           "Chaithra P",
@@ -36,7 +60,7 @@
         "revision": "a2f20384dd081216ea22102153297796eb77547b",
         "sha256": "b77a49adceacb44e7c6564dc943aece4d035adbdd72846345e53b163a5737ce0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b959133b76a2a2d283cba4218f4b42d3fc6600f62a70e84dac0893396775356"
     }
   }
