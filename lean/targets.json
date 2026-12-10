@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-031512-19CF-EvenHypergraphInversePositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the following equivalence valid for every finite simple hypergraph $G=([n],E)$ with $n\\ge 1$? Every coefficient of the formal power series $I(G,-\\mathbf{x})^{-1}$ is nonnegative if and only if every edge in $E$ has even cardinality.",
+          "title": "Chaithra P, Rani and Venkatesh’s Conjecture 1 on edge parity and inverse positivity in hypergraphs",
+          "value": "The conjecture proposes that the parity of edge sizes determines coefficientwise nonnegativity of the inverse. Proposition 6 establishes the necessary direction, and Corollary 3 establishes nonnegativity when all edges have size two."
+        },
+        "zh": {
+          "statement": "对每个 $n\\ge 1$ 及每个有限简单超图 $G=([n],E)$，下述等价命题是否成立？形式幂级数 $I(G,-\\mathbf{x})^{-1}$ 的每个系数均非负，当且仅当 $E$ 中每条边的基数都是偶数。",
+          "title": "超图边的奇偶性与独立多项式逆的非负性（Chaithra P、Rani 与 Venkatesh 猜想 1）",
+          "value": "该猜想提出用超边基数的奇偶性刻画逆级数的逐系数非负性。命题 6 证明了必要方向，推论 3 证明了所有边均为二元边时的非负性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chaithra P",
+          "Shushma Rani",
+          "R. Venkatesh"
+        ],
+        "locator": "arXiv:2507.20847v1, Conjecture 1 on p. 5 and its explicit restatement in §8.1 on p. 23. Definitions 2 and 3 are on p. 7.",
+        "path": "README.md",
+        "prior_credit": "Chaithra P, Shushma Rani and R. Venkatesh stated the conjecture and proved the necessary direction in Proposition 6. TrureTuring refuted the equivalence at commit 60e05b8f00446405fcf3d4251896a4c004852ef7 using a simple eight-vertex hypergraph with six edges of size four. The inverse of its signed independence polynomial has coefficient −14 at the product of all eight variables.",
+        "revision": "a2f20384dd081216ea22102153297796eb77547b",
+        "sha256": "b77a49adceacb44e7c6564dc943aece4d035adbdd72846345e53b163a5737ce0"
+      },
+      "state": "preparing",
+      "target_digest": "2b959133b76a2a2d283cba4218f4b42d3fc6600f62a70e84dac0893396775356"
+    }
+  }
 }
